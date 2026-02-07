@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Marry Me Renu?</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: radial-gradient(circle at top, #ffb6c1, #ff1493);
+        overflow: hidden;
+        font-family: 'Segoe UI', sans-serif;
+        text-align: center;
+        color: white;
+    }
+
+    h1 {
+        margin-top: 20px;
+        font-size: 3em;
+        animation: glow 2s infinite alternate;
+        z-index: 2;
+        position: relative;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px #fff; }
+        to { text-shadow: 0 0 30px #ff69b4; }
+    }
+
+    .scene {
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        height: 60%;
+        gap: 40px;
+        overflow: hidden;
+        position: relative;
+        z-index: 2;
+    }
+
+    .person {
+        width: 220px;
+        border-radius: 20px;
+        box-shadow: 0 0 20px rgba(255,255,255,0.7);
+        transition: transform 1.5s ease;
+    }
+
+    /* walk + kneel */
+    .kneel-animate {
+        transform: translateX(-120vw);
+        animation:
+            walkIn 2s ease-out forwards,
+            kneelDown 1s ease 2s forwards;
+    }
+
+    @keyframes walkIn { to { transform: translateX(0); } }
+    @keyframes kneelDown { to { transform: translateX(0) scale(0.85) translateY(40px); } }
+
+    /* ring */
+    .ring {
+        font-size: 60px;
+        opacity: 0;
+        animation:
+            showRing 0.5s ease 3s forwards,
+            ringPulse 1.5s infinite 3.5s;
+    }
+
+    @keyframes showRing { to { opacity: 1; } }
+    @keyframes ringPulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.3); }
+        100% { transform: scale(1); }
+    }
+
+    /* buttons */
+    .buttons {
+        margin-top: 30px;
+        opacity: 0;
+        animation: showButtons 1s ease 4s forwards;
+        position: relative;
+        z-index: 2;
+    }
+
+    @keyframes showButtons { to { opacity: 1; } }
+
+    button {
+        font-size: 20px;
+        padding: 12px 25px;
+        margin: 10px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        background: white;
+        color: #ff1493;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+        background: #ffe4ec;
+    }
+
+    /* hearts */
+    .heart {
+        position: absolute;
+        bottom: -20px;
+        font-size: 22px;
+        animation: floatUp 6s linear infinite;
+        z-index: 1;
+    }
+
+    @keyframes floatUp {
+        from { transform: translateY(0) scale(1); opacity: 1; }
+        to { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+
+    /* fireworks */
+    .firework {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        animation: explode 1s ease-out forwards;
+        z-index: 3;
+    }
+
+    @keyframes explode {
+        from { transform: scale(1); opacity: 1; }
+        to { transform: scale(6); opacity: 0; }
+    }
+
+    /* 🎬 cinematic light overlay */
+    .cinema {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle, rgba(255,255,255,0.4), rgba(0,0,0,0.8));
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 1s ease;
+        z-index: 4;
+    }
+
+    .cinema.show {
+        opacity: 1;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="cinema" id="cinema"></div>
+
+<h1>Will You Marry Me, Renu? 💖</h1>
+
+<div class="scene">
+    <img src="me.jpg" id="me" class="person kneel-animate">
+    <div class="ring">💍</div>
+    <img src="renu.jpg" id="renu" class="person">
+</div>
+
+<div class="buttons" id="buttons">
+    <button onclick="celebrate()">Yes</button>
+    <button onclick="celebrate()">Yes of course</button>
+</div>
+
+<!-- 🎵 music -->
+<audio id="music" src="music.mp3"></audio>
+
+<script>
+    // floating hearts
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 250);
+
+    // fireworks
+    function firework(x, y) {
+        for (let i = 0; i < 20; i++) {
+            const f = document.createElement("div");
+            f.className = "firework";
+            f.style.left = x + "px";
+            f.style.top = y + "px";
+            f.style.background = `hsl(${Math.random()*360},100%,60%)`;
+            document.body.appendChild(f);
+            setTimeout(() => f.remove(), 1000);
+        }
+    }
+
+    function celebrate() {
+        // hide buttons
+        document.getElementById("buttons").style.display = "none";
+
+        // cinematic light
+        document.getElementById("cinema").classList.add("show");
+
+        // move together (hug)
+        document.getElementById("me").style.transform =
+            "translateX(40px) scale(1)";
+        document.getElementById("renu").style.transform =
+            "translateX(-40px) scale(1)";
+
+        // fireworks
+        for (let i = 0; i < 20; i++) {
+            firework(
+                Math.random() * window.innerWidth,
+                Math.random() * window.innerHeight
+            );
+        }
+
+        // play music
+        const music = document.getElementById("music");
+        music.play();
+    }
+</script>
+
+</body>
+</html>
